@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Order Tracking - Farm-to-Market</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    .tracking-section {
+      max-width: 600px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .step {
+      font-size: 18px;
+      margin: 15px 0;
+    }
+
+    .active {
+      font-weight: bold;
+      color: green;
+    }
+
+    .done {
+      text-decoration: line-through;
+      color: gray;
+    }
+
+    .pending {
+      color: darkorange;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="cart.html">Cart</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="tracking-section">
+      <h2>Order Tracking</h2>
+      <p>Your order is being processed. Here's the status:</p>
+
+      <div id="tracking-steps">
+        <div class="step done">Order Placed</div>
+        <div class="step active">Shipped</div>
+        <div class="step pending"> Out for Delivery</div>
+        <div class="step pending"> Delivered</div>
+      </div>
+
+      <p>Estimated Delivery: <strong>2-3 days</strong></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Farm-to-Market. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Checkout - Farm-to-Market</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    .checkout-section {
+      max-width: 600px;
+      margin: auto;
+    }
+
+    h2, h3 {
+      text-align: center;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    input, textarea {
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    .btn {
+      background-color: #28a745;
+      color: white;
+      border: none;
+      padding: 12px;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background-color: #218838;
+    }
+
+    .cart-summary p {
+      font-size: 16px;
+      margin: 6px 0;
+    }
+
+    #order-message {
+      margin-top: 20px;
+      color: green;
+      font-weight: bold;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="cart.html">Cart</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="checkout-section">
+      <h2>Checkout</h2>
+
+      <div id="checkout-summary" class="cart-summary"></div>
+
+      <form id="checkout-form">
+        <input type="text" id="name" placeholder="Full Name" required />
+        <textarea id="address" placeholder="Delivery Address" required></textarea>
+        <input type="tel" id="phone" placeholder="Phone Number" required />
+        <button type="submit" class="btn">Place Order</button>
+      </form>
+
+      <div id="order-message"></div>
+    </section>
+  </main>
+
+  <script>
+    // Load cart from localStorage
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    const summaryDiv = document.getElementById('checkout-summary');
+
+    if (cart.length === 0) {
+      summaryDiv.innerHTML = "<p>Your cart is empty. Please add products first.</p>";
+    } else {
+      let total = 0;
+      summaryDiv.innerHTML = "<h3>Order Summary:</h3>";
+      cart.forEach(item => {
+        const subtotal = item.price * item.qty;
+        total += subtotal;
+        summaryDiv.innerHTML += `<p>${item.name} - ₹${item.price} x ${item.qty} = ₹${subtotal}</p>`;
+      });
+      summaryDiv.innerHTML += `<p><strong>Total: ₹${total}</strong></p>`;
+    }
+
+    // Handle form submission
+    document.getElementById('checkout-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value.trim();
+      const address = document.getElementById('address').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const orderMessage = document.getElementById('order-message');
+
+      if (!name || !address || !phone) {
+        alert("Please fill all fields.");
+        return;
+      }
+
+      // Simulate order success
+      localStorage.removeItem('cart');
+      summaryDiv.innerHTML = '';
+      this.reset();
+      orderMessage.innerHTML = `✅ Thank you, <strong>${name}</strong>! Your order has been placed successfully.<br><br>
+<a href="order-tracking.html" class="btn">Track Your Order</a>`;
+
+    });
+  </script>
+</body>
+</html>

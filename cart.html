@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cart - Farm-to-Market</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <a href="checkout.html" class="btn">Proceed to Checkout</a>
+
+</head>
+<body>
+  <!-- Navbar -->
+<!-- Navbar -->
+<header>
+  <nav>
+    <div class="logo">
+      <a href="#"><img src="assets/images/farmlogo.jpg" alt="Farm-to-Market Logo"></a>
+    </div>
+    <ul>
+      <li><a href="#" onclick="showPopup('Home')">Home</a></li>
+      <li><a href="#" onclick="showPopup('Products')">Products</a></li>
+      <li><a href="#" onclick="showPopup('Login')">Login</a></li>
+      <li><a href="#" onclick="showPopup('Cart')">Cart</a></li>
+    </ul>
+  </nav>
+</header>
+
+
+<main>
+  <section class="cart-section">
+    <h2>Your Cart</h2>
+    <div id="cart-items"></div>
+    <div class="cart-total" id="cart-total"></div>
+  </section>
+</main>
+ 
+
+  <footer>
+    <p>&copy; 2025 Farm-to-Market Marketplace</p>
+  </footer>
+  <script>
+  const cart = JSON.parse(localStorage.getItem('cart')) || [];
+  const cartItems = document.getElementById('cart-items');
+  const cartTotal = document.getElementById('cart-total');
+
+  if (cart.length === 0) {
+    cartItems.innerHTML = '<p>Your cart is empty.</p>';
+  } else {
+    let total = 0;
+    cart.forEach(item => {
+      const subtotal = item.price * item.qty;
+      total += subtotal;
+
+      const div = document.createElement('div');
+      div.className = 'cart-item';
+      div.innerHTML = `<p><strong>${item.name}</strong> - ₹${item.price} x ${item.qty} = ₹${subtotal}</p>`;
+      cartItems.appendChild(div);
+    });
+
+    cartTotal.innerHTML = `<strong>Total:</strong> ₹${total}`;
+  }
+</script>
+
+</body>
+</html>

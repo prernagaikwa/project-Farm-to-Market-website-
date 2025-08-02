@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Farm-to-Market Marketplace - Fresh, local produce delivered directly to you." />
+  <title>Farm-to-Market Marketplace</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+
+  <!--<link rel="stylesheet" href="assets/css/styles.css" />
+  <!-- Optional favicon -->
+  <!-- <link rel="icon" href="assets/images/favicon.ico"> -->
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <nav>
+      <div class="logo">
+        <a href="index.html">
+          <img src="farmlogo.jpg" alt="Farm-to-Market Logo" />
+        </a>
+      </div>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="cart.html">Cart</a></li>
+        </ul>
+        <ul>
+          <li><a href="#" onclick="showPopup('Home')">Home</a></li>
+          <li><a href="#" onclick="showPopup('Products')">Products</a></li>
+          <li><a href="#" onclick="showPopup('Login')">Login</a></li>
+          <li><a href="#" onclick="showPopup('Cart')">Cart</a></li>
+        </ul>
+
+
+
+
+
+
+
+
+
+
+
+    </nav>
+
+
+  </header>
+
+  <!-- Main Content -->
+  <main>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Welcome to Farm-to-Market Marketplace</h1>
+        <p>Fresh, local produce delivered directly to your doorstep.</p>
+        <a href="products.html" class="btn">Browse Products</a>
+      </div>
+      <div class="hero-image">
+        <img src="assets/images/farmfresh.jpg" alt="Farm Fresh Produce" />
+      </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="featured-products">
+      <h2>Featured Products</h2>
+      <div class="product-list">
+
+        <!-- Product Card 1 -->
+        <div class="product-card">
+          <img src="assets/images/freshapple.jpg" alt="Fresh Apples" />
+          <h3>Fresh Apples</h3>
+          <p>₹330 per kg</p>
+          <a href="product.html" class="btn">View Details</a>
+        </div>
+
+        <!-- Product Card 2 -->
+        <div class="product-card">
+          <img src="assets/images/organicarrots.jpg" alt="Organic Carrots" />
+          <h3>Organic Carrots</h3>
+          <p>₹190 per kg</p>
+          <a href="product.html" class="btn">View Details</a>
+        </div>
+
+        <!-- Product Card 3 -->
+        <div class="product-card">
+          <img src="assets/images/pomegranate.jpg" alt="Fresh Pomegranates" />
+          <h3>Fresh Pomegranates</h3>
+          <p>₹120 per kg</p>
+          <a href="product.html" class="btn">View Details</a>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <p>&copy; 2025 Farm-to-Market Marketplace. All Rights Reserved.</p>
+      <div class="social-links">
+        <a href="#" class="social-icon">Facebook</a>
+        <a href="#" class="social-icon">Instagram</a>
+        <a href="#" class="social-icon">Twitter</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/script.js"></script>
+
+
+
+
+ <div id="popup" style="display: none; position: fixed; top: 0; left: 0; 
+  width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); 
+  justify-content: center; align-items: center; z-index: 9999;">
+  <div style="background: white; padding: 20px; border-radius: 8px; max-width: 400px; text-align: center;">
+    <h2 id="popup-title">Popup Title</h2>
+    <p id="popup-message">This is a message for the section.</p>
+    <button id="popup-close">Close</button>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    // Close popup on button click
+    const popup = document.getElementById('popup');
+    const popupClose = document.getElementById('popup-close');
+
+    if (popupClose) {
+      popupClose.addEventListener('click', () => {
+        popup.style.display = 'none';
+      });
+    }
+
+    window.addEventListener('click', (e) => {
+      if (e.target.id === 'popup') {
+        popup.style.display = 'none';
+      }
+    });
+  });
+
+  // Show popup when menu links are clicked
+  function showPopup(page) {
+    const title = document.getElementById('popup-title');
+    const message = document.getElementById('popup-message');
+    const popup = document.getElementById('popup');
+
+    if (title && message && popup) {
+      title.textContent = page + ' Section';
+      message.textContent = 'You clicked on the ' + page + ' link.';
+      popup.style.display = 'flex';
+    }
+  }
+</script>
+
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
